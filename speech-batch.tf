@@ -71,7 +71,7 @@ resource "azurerm_storage_container" "speech_batch_audio" {
 module "speech_batch" {
   count                           = var.env == "sandbox" ? 1 : 0
   existing_cognitive_account_name = local.speech_batch_account_name
-  source                          = "git@github.com:hmcts/terraform-module-ai-services?ref=feat/cognitive-account-own-storage"
+  source                          = "git@github.com:hmcts/terraform-module-ai-services?ref=main"
 
   providers = {
     azurerm.private_dns = azurerm # required alias; unused since enable_managed_network = false skips all PE/DNS lookups
