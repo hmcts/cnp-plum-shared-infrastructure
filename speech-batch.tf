@@ -100,7 +100,6 @@ module "speech_batch" {
 
   cognitive_account_outbound_network_access_restricted = true
   cognitive_account_fqdns                              = ["${local.speech_batch_storage_name}.blob.core.windows.net"]
-  cognitive_account_storage_account_id                 = module.speech_batch_storage[0].storageaccount_id
 }
 
 resource "azurerm_role_assignment" "speech_batch_storage_blob_contributor" {
